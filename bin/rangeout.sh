@@ -12,13 +12,10 @@ JOURNAL_FICHIER="${RANGETOUT_JOURNAL:-$DIR/../rangetout.log}"
 . "$DIR/../lib/validation.sh"
 . "$DIR/../lib/inventaire.sh"
 . "$DIR/../lib/ranger.sh"
+. "$DIR/../lib/interface.sh"
 
 usage() {
-    cat >&2 <<EOF
-Usage : $0 <commande> [arguments]
-Commandes :
-  inventaire <dossier>    état du dossier (catégories, tailles)
-EOF
+    afficher_aide >&2
 }
 
 if [ $# -lt 1 ]; then
@@ -37,6 +34,10 @@ case "$commande" in
     ranger|historique)
         echo "Commande '$commande' pas encore implémentée" >&2
         exit 3
+        ;;
+    aide|-h|--help)
+        afficher_aide
+        exit 0
         ;;
     *)
         echo "Erreur : commande inconnue '$commande'" >&2
