@@ -34,8 +34,10 @@ Commandes :
   historique [dossier]                       actions enregistrées, en clair
   sauvegarder <source> <dest> <nombre>       archive datée, garde les <nombre> plus récentes
   nettoyer <dossier> <jours>                 met à la corbeille .tmp, fichiers vides, anciens
-  corbeille                                  contenu de la corbeille
+  corbeille                                  nombre de fichiers et taille de la corbeille
+  corbeille lister                           noms des fichiers de la corbeille
   corbeille vider                            vide définitivement la corbeille
+  restaurer <nom>                            remet un fichier de la corbeille à son origine
   aide                                       affiche ce message
 
 Option :

@@ -4,6 +4,8 @@
 DIR=$(cd "$(dirname "$0")" && pwd)
 TYPES_CONF="$DIR/../data/types.conf"
 JOURNAL_FICHIER="${RANGETOUT_JOURNAL:-$DIR/../rangetout.log}"
+RANGETOUT_CORBEILLE="${RANGETOUT_CORBEILLE:-$HOME/.rangetout_corbeille}"
+
 
 . "$DIR/../lib/format.sh"
 . "$DIR/../lib/config.sh"
@@ -13,11 +15,17 @@ JOURNAL_FICHIER="${RANGETOUT_JOURNAL:-$DIR/../rangetout.log}"
 . "$DIR/../lib/inventaire.sh"
 . "$DIR/../lib/ranger.sh"
 . "$DIR/../lib/interface.sh"
-. "$DIR/../lib/sauvegarde.sh"         
+. "$DIR/../lib/sauvegarde.sh"  
+. "$DIR/../lib/corbeille.sh"       
 
 usage() {
     afficher_aide >&2
 }
+
+if [ "$1" = "-y" ]; then
+    RANGETOUT_OUI=1
+    shift
+fi
 
 if [ $# -lt 1 ]; then
     usage
@@ -42,6 +50,14 @@ case "$commande" in
         ;;
     sauvegarder)
         commande_sauvegarder "$@"
+        exit $?
+        ;;
+    corbeille)
+        commande_corbeille "$@"
+        exit $?
+        ;;
+    restaurer)
+        commande_restaurer "$@"
         exit $?
         ;;
     *)
