@@ -17,7 +17,7 @@ RANGETOUT_CORBEILLE="${RANGETOUT_CORBEILLE:-$HOME/.rangetout_corbeille}"
 . "$DIR/../lib/interface.sh"
 . "$DIR/../lib/sauvegarde.sh"  
 . "$DIR/../lib/corbeille.sh"       
-
+. "$DIR/../lib/nettoyage.sh"
 usage() {
     afficher_aide >&2
 }
@@ -57,7 +57,11 @@ case "$commande" in
         exit $?
         ;;
     restaurer)
-        commande_restaurer "$@"
+   	 commande_restaurer "$@"
+        exit $?
+        ;;
+    nettoyer)
+        commande_nettoyer "$@"
         exit $?
         ;;
     *)
