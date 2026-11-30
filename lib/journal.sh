@@ -36,4 +36,13 @@ traduire_action() {
         MOVE) echo "Déplacé" ;;
         *)    echo "$1" ;;
     esac
+    
+    traduire_action() {
+    case "$1" in
+        MOVE)   echo "Déplacé" ;;
+        BACKUP) echo "Sauvegardé" ;;
+        DELETE) echo "Supprimé" ;;
+        *)      echo "$1" ;;
+    esac
+}
 }

@@ -13,6 +13,7 @@ JOURNAL_FICHIER="${RANGETOUT_JOURNAL:-$DIR/../rangetout.log}"
 . "$DIR/../lib/inventaire.sh"
 . "$DIR/../lib/ranger.sh"
 . "$DIR/../lib/interface.sh"
+. "$DIR/../lib/sauvegarde.sh"         
 
 usage() {
     afficher_aide >&2
@@ -38,6 +39,10 @@ case "$commande" in
     aide|-h|--help)
         afficher_aide
         exit 0
+        ;;
+    sauvegarder)
+        commande_sauvegarder "$@"
+        exit $?
         ;;
     *)
         echo "Erreur : commande inconnue '$commande'" >&2
