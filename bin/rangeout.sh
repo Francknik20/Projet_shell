@@ -11,6 +11,7 @@ JOURNAL_FICHIER="${RANGETOUT_JOURNAL:-$DIR/../rangetout.log}"
 . "$DIR/../lib/journal.sh"
 . "$DIR/../lib/validation.sh"
 . "$DIR/../lib/inventaire.sh"
+. "$DIR/../lib/ranger.sh"
 
 usage() {
     cat >&2 <<EOF
